@@ -1,0 +1,122 @@
+/* Shared screenshot grid + lightbox for game pages. */
+.screens{
+  display:grid;
+  gap:12px;
+  padding:4px 0 16px;
+  list-style:none;
+  margin:0;
+  overflow:visible;
+}
+.screens[data-count="4"]{grid-template-columns:repeat(4,1fr)}
+.screens[data-count="5"]{grid-template-columns:repeat(5,1fr)}
+.screens a{
+  display:block;
+  line-height:0;
+  border-radius:18px;
+  box-shadow:0 8px 24px #0008;
+  overflow:hidden;
+  background:#0004;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.screens a:hover,
+.screens a:focus-visible{
+  transform:translateY(-2px);
+  box-shadow:0 12px 32px #000a;
+}
+.screens a:focus-visible{
+  outline:2px solid #F3D9A0;
+  outline-offset:3px;
+}
+.screens a img{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:18px;
+}
+@media(max-width:600px){
+  .screens,
+  .screens[data-count]{grid-template-columns:repeat(3,1fr);gap:10px}
+  /* 4 shots in 3 columns leaves an orphan; 2×2 stays even. */
+  .screens[data-count="4"]{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  .screens a{transition:none}
+  .screens a:hover,
+  .screens a:focus-visible{transform:none}
+}
+
+.screens-dialog{
+  padding:0;
+  border:0;
+  background:rgba(0,0,0,.9);
+  color:#fff;
+  max-width:none;
+  max-height:none;
+  width:100%;
+  height:100%;
+  margin:0;
+  position:fixed;
+  inset:0;
+}
+.screens-dialog[open]{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+}
+.screens-dialog::backdrop{
+  background:rgba(0,0,0,.9);
+}
+.screens-dialog img{
+  display:block;
+  max-height:calc(90vh - 48px);
+  max-width:min(90vw,calc((90vh - 48px) * 540 / 960));
+  width:auto;
+  height:auto;
+  border-radius:18px;
+  box-shadow:0 12px 40px #000c;
+}
+.screens-dialog .screens-dialog-count{
+  margin:0;
+  padding:4px 12px;
+  border-radius:999px;
+  background:#0009;
+  font:16px/1.4 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  letter-spacing:.02em;
+  color:#fff;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+.screens-dialog button{
+  position:absolute;
+  box-sizing:border-box;
+  width:48px;
+  height:48px;
+  padding:0;
+  border:0;
+  border-radius:999px;
+  background:#ffffff24;
+  color:#fff;
+  font:700 28px/1 Nunito,system-ui,sans-serif;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.screens-dialog button:hover{background:#ffffff38}
+.screens-dialog button:focus-visible{outline:2px solid #F3D9A0;outline-offset:3px}
+.screens-dialog-close{top:16px;right:16px;font-size:32px}
+.screens-dialog-prev{left:16px;top:50%;margin-top:-24px}
+.screens-dialog-next{right:16px;top:50%;margin-top:-24px}
+@media(max-width:600px){
+  .screens-dialog img{max-width:calc(100vw - 112px)}
+  .screens-dialog-prev{left:8px}
+  .screens-dialog-next{right:8px}
+  .screens-dialog-close{top:8px;right:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .screens-dialog{transition:none}
+}
+body.screens-lock{overflow:hidden;position:fixed;left:0;right:0;width:100%}

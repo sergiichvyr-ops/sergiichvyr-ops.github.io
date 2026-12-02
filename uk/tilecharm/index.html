@@ -111,8 +111,6 @@ radial-gradient(ellipse at top,#3a2f58 0%,var(--ink) 45%,#120e1d 100%) fixed}
 .section p:last-child{margin-bottom:0}
 .feats{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .feats li{background:#ffffff0d;border:1px solid #D9A44133;border-radius:14px;padding:14px 16px;color:var(--text)}
-.screens{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-.screens img{flex:0 0 auto;width:min(180px,42vw);height:auto;border-radius:18px;box-shadow:0 8px 24px #0008;scroll-snap-align:start}
 .more{margin:0 0 56px;padding:22px 24px;background:#ffffff0a;border:1px solid #ffffff1f;border-radius:16px;text-align:center;color:var(--muted)}
 .more a{color:#c9b8ff}
 a{color:#c9b8ff}
@@ -134,6 +132,8 @@ a.yt:hover .play,a.yt:focus-visible .play{background:#f00}a.yt:focus-visible{out
 @media(max-width:700px){.hero{padding:28px 0 20px}.feature{margin-bottom:28px}.section{margin-bottom:32px}}
 picture{display:block;line-height:0}
 </style>
+<link rel="stylesheet" href="/css/screens.css">
+
 </head>
 <body>
 <div class="wrap">
@@ -169,11 +169,11 @@ picture{display:block;line-height:0}
 </section>
 <section class="section" aria-labelledby="screens-title">
 <h2 id="screens-title">Знімки екрана</h2>
-<div class="screens">
-<img src="/img/tilecharm/screen-1-uk.webp" alt="Забіг у Tilecharm" width="540" height="960" loading="lazy">
-<img src="/img/tilecharm/screen-2-uk.webp" alt="Очищення поля в Tilecharm" width="540" height="960" loading="lazy">
-<img src="/img/tilecharm/screen-3-uk.webp" alt="Крамниця чарів у Tilecharm" width="540" height="960" loading="lazy">
-<img src="/img/tilecharm/screen-4-uk.webp" alt="Колекція чарів у Tilecharm" width="540" height="960" loading="lazy">
+<div class="screens" data-count="4" data-close="Закрити" data-prev="Попередній" data-next="Наступний" data-label="Знімки екрана">
+<a href="/img/tilecharm/screen-1-uk.webp"><img src="/img/tilecharm/screen-1-uk.webp" alt="Забіг у Tilecharm" width="540" height="960" loading="lazy"></a>
+<a href="/img/tilecharm/screen-2-uk.webp"><img src="/img/tilecharm/screen-2-uk.webp" alt="Очищення поля в Tilecharm" width="540" height="960" loading="lazy"></a>
+<a href="/img/tilecharm/screen-3-uk.webp"><img src="/img/tilecharm/screen-3-uk.webp" alt="Крамниця чарів у Tilecharm" width="540" height="960" loading="lazy"></a>
+<a href="/img/tilecharm/screen-4-uk.webp"><img src="/img/tilecharm/screen-4-uk.webp" alt="Колекція чарів у Tilecharm" width="540" height="960" loading="lazy"></a>
 </div>
 </section>
 <p class="more">Також від Prominent Game: <a href="/uk/glidevane/">Glidevane</a> · <a href="/uk/comethop/">Comet Hop</a></p>
@@ -206,5 +206,6 @@ var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/e
 f.title=a.getAttribute('data-title');f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
 var d=document.createElement('div');d.className=a.className;d.appendChild(f);a.parentNode.replaceChild(d,a);f.focus();});});
 </script>
+<script src="/js/screens.js" defer></script>
 </body>
 </html>
