@@ -2,7 +2,7 @@
   var galleries=document.querySelectorAll('.screens');
   if(!galleries.length)return;
 
-  var dialog,img,countEl,closeBtn,prevBtn,nextBtn;
+  var dialog,img,countEl,closeBtn,prevBtn,nextBtn,lockY=0;
   var items=[],index=0,opener=null,startX=0,startY=0;
 
   function labelsFrom(gallery){
@@ -52,6 +52,8 @@
       });
       dialog.addEventListener('close',function(){
         document.body.classList.remove('screens-lock');
+        document.body.style.top='';
+        window.scrollTo(0,lockY);
         if(opener&&typeof opener.focus==='function')opener.focus();
         opener=null;
       });
@@ -85,6 +87,10 @@
     img.src=item.href;
     img.alt=item.alt||'';
     countEl.textContent=(index+1)+' / '+items.length;
+    [1,-1].forEach(function(d){
+      var n=items[(index+d+items.length)%items.length];
+      if(n&&!n.pre){n.pre=new Image();n.pre.src=n.href;}
+    });
   }
 
   function go(step){show(index+step);}
@@ -98,6 +104,8 @@
     ensureDialog(gallery);
     opener=from||null;
     show(i);
+    lockY=window.scrollY||window.pageYOffset||0;
+    document.body.style.top=(-lockY)+'px';
     document.body.classList.add('screens-lock');
     if(typeof dialog.showModal==='function')dialog.showModal();
     else dialog.setAttribute('open','');

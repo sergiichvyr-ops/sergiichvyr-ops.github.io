@@ -119,4 +119,4 @@
 @media(prefers-reduced-motion:reduce){
   .screens-dialog{transition:none}
 }
-body.screens-lock{overflow:hidden}
+body.screens-lock{overflow:hidden;position:fixed;left:0;right:0;width:100%}
