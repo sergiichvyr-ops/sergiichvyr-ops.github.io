@@ -98,8 +98,6 @@ radial-gradient(ellipse at top,#3a2f58 0%,var(--ink) 45%,#120e1d 100%) fixed}
 .section p:last-child{margin-bottom:0}
 .feats{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .feats li{background:#ffffff0d;border:1px solid #D9A44133;border-radius:14px;padding:14px 16px;color:var(--text)}
-.screens{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-.screens img{flex:0 0 auto;width:min(180px,42vw);height:auto;border-radius:18px;box-shadow:0 8px 24px #0008;scroll-snap-align:start}
 .more{margin:0 0 56px;padding:22px 24px;background:#ffffff0a;border:1px solid #ffffff1f;border-radius:16px;text-align:center;color:var(--muted)}
 .more a{color:#c9b8ff}
 a{color:#c9b8ff}
@@ -115,6 +113,8 @@ footer{border-top:1px solid #ffffff1a;padding:24px 0 40px;text-align:center;colo
 @media(max-width:700px){.hero{padding:28px 0 20px}.feature{margin-bottom:28px}.section{margin-bottom:32px}}
 picture{display:block;line-height:0}
 </style>
+<link rel="stylesheet" href="/css/screens.css">
+
 </head>
 <body>
 <div class="wrap">
@@ -149,12 +149,12 @@ picture{display:block;line-height:0}
 </section>
 <section class="section" aria-labelledby="screens-title">
 <h2 id="screens-title">Знімки екрана</h2>
-<div class="screens">
-<img src="/img/comethop/screen-1-uk.webp" alt="Слінгшот у пізньому світі Comet Hop" width="540" height="960" loading="lazy">
-<img src="/img/comethop/screen-2-uk.webp" alt="Карта світів Comet Hop: 6 світів, 120 рівнів" width="540" height="960" loading="lazy">
-<img src="/img/comethop/screen-3-uk.webp" alt="Перемога в щоденному виклику Comet Hop" width="540" height="960" loading="lazy">
-<img src="/img/comethop/screen-4-uk.webp" alt="Космічні факти в Comet Hop" width="540" height="960" loading="lazy">
-<img src="/img/comethop/screen-5-uk.webp" alt="Крамниця скінів комети в Comet Hop" width="540" height="960" loading="lazy">
+<div class="screens" data-count="5" data-close="Закрити" data-prev="Попередній" data-next="Наступний" data-label="Знімки екрана">
+<a href="/img/comethop/screen-1-uk.webp"><img src="/img/comethop/screen-1-uk.webp" alt="Слінгшот у пізньому світі Comet Hop" width="540" height="960" loading="lazy"></a>
+<a href="/img/comethop/screen-2-uk.webp"><img src="/img/comethop/screen-2-uk.webp" alt="Карта світів Comet Hop: 6 світів, 120 рівнів" width="540" height="960" loading="lazy"></a>
+<a href="/img/comethop/screen-3-uk.webp"><img src="/img/comethop/screen-3-uk.webp" alt="Перемога в щоденному виклику Comet Hop" width="540" height="960" loading="lazy"></a>
+<a href="/img/comethop/screen-4-uk.webp"><img src="/img/comethop/screen-4-uk.webp" alt="Космічні факти в Comet Hop" width="540" height="960" loading="lazy"></a>
+<a href="/img/comethop/screen-5-uk.webp"><img src="/img/comethop/screen-5-uk.webp" alt="Крамниця скінів комети в Comet Hop" width="540" height="960" loading="lazy"></a>
 </div>
 </section>
 <p class="more">Також від Prominent Game: <a href="/uk/tilecharm/">Tilecharm</a> · <a href="/uk/glidevane/">Glidevane</a></p>
@@ -180,5 +180,6 @@ document.getElementById('consent-decline').addEventListener('click',function(){s
 document.getElementById('cookie-settings').addEventListener('click',function(){set(null);gtag('consent','update',{analytics_storage:'denied'});b.hidden=false;document.getElementById('consent-accept').focus();});
 })();
 </script>
+<script src="/js/screens.js" defer></script>
 </body>
 </html>
