@@ -70,8 +70,8 @@
 }
 .screens-dialog img{
   display:block;
-  max-height:90vh;
-  max-width:min(90vw,calc(90vh * 540 / 960));
+  max-height:calc(90vh - 48px);
+  max-width:min(90vw,calc((90vh - 48px) * 540 / 960));
   width:auto;
   height:auto;
   border-radius:18px;
