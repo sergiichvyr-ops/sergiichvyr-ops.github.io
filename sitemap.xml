@@ -36,4 +36,16 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://prominentgame.com/uk/glidevane/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prominentgame.com/glidevane/"/>
   </url>
+  <url>
+    <loc>https://prominentgame.com/comethop/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prominentgame.com/comethop/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://prominentgame.com/uk/comethop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prominentgame.com/comethop/"/>
+  </url>
+  <url>
+    <loc>https://prominentgame.com/uk/comethop/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prominentgame.com/comethop/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://prominentgame.com/uk/comethop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prominentgame.com/comethop/"/>
+  </url>
 </urlset>
